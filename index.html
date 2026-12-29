@@ -141,23 +141,10 @@ footer p{margin:6px 0}
   <section class="add" id="add">
     <h2>ضيف مركزك مجانًا</h2>
     <p class="sub">الإضافة الأساسية مجانية دايمًا. املا البيانات وابعتلنا، وهنراجعها وننزلها خلال ٤٨ ساعة.</p>
-    <form id="addform">
-      <div class="frow">
-        <div><label for="f1">اسم المركز</label><input id="f1" required></div>
-        <div><label for="f2">المحافظة / أونلاين</label><input id="f2" required></div>
-        <div><label for="f3">تليفون</label><input id="f3" inputmode="tel"></div>
-        <div><label for="f4">إيميل</label><input id="f4" type="email"></div>
-        <div><label for="f5">لينك الصفحة</label><input id="f5" inputmode="url"></div>
-        <div><label for="f6">الكورسات (CCNA، أمن، …)</label><input id="f6"></div>
-      </div>
-      <textarea id="out" readonly placeholder="هنا هيظهر نص الطلب جاهز للنسخ"></textarea>
-      <div class="actions">
-        <button type="submit" class="btnbtn">جهّز الطلب</button>
-        <button type="button" class="btnbtn secondary" id="copy">انسخ البيانات</button>
-        <span class="hint" id="copied"></span>
-      </div>
-      <p class="hint" style="margin-top:10px">بريد الدليل بيتفعّل دلوقتي — انسخ الطلب وابعتهولنا، وهننزّل المركز خلال ٤٨ ساعة.</p>
-    </form>
+    <div class="actions" style="margin-top:6px">
+      <a class="btnbtn" href="https://docs.google.com/forms/d/e/1FAIpQLSdeMh5VRg-ikGFuqjcc43a1JzFmzYw8vc7Lj-xxu3URt_9Rhw/viewform" target="_blank" rel="noopener">افتح فورم إضافة المركز</a>
+    </div>
+    <p class="hint" style="margin-top:12px">الفورم بيفتح في تاب جديد، وبيروح للدليل على طول. هنراجع الطلب وننزّل المركز خلال ٤٨ ساعة. مش عارف تستخدمه؟ ابعتلنا على نفس اللينك من المتصفح.</p>
   </section>
 
 </div>
@@ -237,30 +224,6 @@ document.getElementById('total').textContent = DATA.length;
 document.getElementById('s1').textContent = DATA.length;
 document.getElementById('s2').textContent = TRACKS.length;
 document.getElementById('s3').textContent = new Set(DATA.filter(c=>c.gov!=="أونلاين"&&c.gov!=="متعدد").map(c=>c.gov)).size + " + أونلاين";
-
-const form = document.getElementById('addform');
-const out = document.getElementById('out');
-form.addEventListener('submit', e=>{
-  e.preventDefault();
-  const v = id => document.getElementById(id).value.trim();
-  out.value =
-    "طلب إضافة مركز للدليل\n" +
-    "الاسم: " + v('f1') + "\n" +
-    "المكان: " + v('f2') + "\n" +
-    "تليفون: " + v('f3') + "\n" +
-    "إيميل: " + v('f4') + "\n" +
-    "الصفحة: " + v('f5') + "\n" +
-    "الكورسات: " + v('f6');
-  out.focus(); out.select();
-});
-
-document.getElementById('copy').addEventListener('click', async ()=>{
-  const msg = document.getElementById('copied');
-  if(!out.value){ out.value = "املا البيانات الأول واضغط «جهّز الطلب»."; return; }
-  try{ await navigator.clipboard.writeText(out.value); msg.textContent = "اتنسخ ✓"; }
-  catch(err){ out.select(); msg.textContent = "اضغط Ctrl+C عشان تنسخ"; }
-  setTimeout(()=>{ msg.textContent=""; }, 4000);
-});
 
 render();
 </script>
