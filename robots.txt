@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ahmedkhodary661-ui.github.io/it-courses-egypt/sitemap.xml
